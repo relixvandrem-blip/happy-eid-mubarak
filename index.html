@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu, Dari Jauh ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Caveat:wght@400..700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 100: '#0f172a', 200: '#020617' },
+                        accent: { green1: '#22c55e', green2: '#4ade80' },
+                        gold: { 100: '#fde68a', 200: '#facc15' },
+                        pink: { soft: '#f472b6' }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        handwriting: ['Caveat', 'cursive'],
+                        arabic: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background: linear-gradient(to bottom, #020617, #0f172a); color: white; overflow-x: hidden; }
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; background: transparent; }
+        .cursor { display: inline-block; width: 3px; background-color: #fde68a; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .float { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .glow-btn { box-shadow: 0 0 15px rgba(250, 204, 21, 0.3); transition: all 0.3s ease; }
+        .glow-btn:hover { box-shadow: 0 0 25px rgba(250, 204, 21, 0.6); transform: scale(1.05); }
+        .floating-heart { position: fixed; bottom: -20px; font-size: 24px; animation: floatUp 3s ease-in forwards; z-index: 50; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) scale(1.5) rotate(45deg); opacity: 0; } }
+        .paper-letter { background-color: #fdfbf7; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E"); box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.05); }
+        .z-content { z-index: 10; position: relative; }
+        audio::-webkit-media-controls-panel { background-color: #1e293b; color: white; }
+        audio::-webkit-media-controls-current-time-display, audio::-webkit-media-controls-time-remaining-display { color: white; }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-100 min-h-screen flex flex-col items-center">
+
+    <audio id="bg-music" src="msc.mp3" loop preload="auto"></audio>
+
+    <canvas id="starCanvas" class="stars"></canvas>
+
+    <section id="opening" class="min-h-screen w-full flex flex-col justify-center items-center px-6 z-content text-center">
+        <div class="mb-8 float opacity-80">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </div>
+        <div class="h-24 md:h-32 flex items-end justify-center mb-8">
+            <h1 class="text-3xl md:text-5xl font-light leading-relaxed text-white">
+                <span id="typed-text"></span><span class="cursor">&nbsp;</span>
+            </h1>
+        </div>
+        <button id="btn-kangen" class="opacity-0 transition-opacity duration-1000 mt-8 px-8 py-3 rounded-full bg-dark-100 border border-gold-200 text-gold-200 glow-btn text-sm tracking-widest uppercase">
+            Klik kalau kamu kangen aku😘
+        </button>
+    </section>
+
+    <main id="main-content" class="w-full max-w-2xl mx-auto hidden flex-col items-center pb-24 z-content">
+        
+        <section class="w-full px-6 mt-12 mb-24 reveal">
+            <div class="paper-letter rounded-lg p-8 md:p-10 text-slate-800 relative">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-slate-200 shadow-md flex items-center justify-center"><div class="w-2 h-2 rounded-full bg-slate-400"></div></div>
+                <h2 class="font-arabic text-3xl text-center mb-6 text-slate-700">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</h2>
+                <div class="font-handwriting text-2xl leading-relaxed space-y-4">
+                    <p>Haiii cantikkuuu,</p>
+                    <p>Selamat Hari Raya Idul Fitri yawww. Mohon maaf lahir dan batinnn.</p>
+                    <p>Tahun iniii, kita cuma bisa merayakannya lewat layarrrr. Jarak memisahkan raga kita, dan jujur, rasanya pengen banget bisa datang langsung ke rumahmu, salim sama orang tuamu, dan ngeliat senyum kamu secara langsunggg. cumaa akuu sadarrr jarakk yangg terlaluu jauhh buatt kitaa yangg masii diumurr belasann masii jadii hambatannn terbesarr.</p>
+                    <p>Makasih udah nemenin hari-hari aku dan selalu jadi rumah buat aku pulang walau hanya lewat suaraa dann ketikann.</p>
+                    <p>Semoga Lebaran dimasaa depannn, doaku terkabul ya: jarak di antara kita hilanggg, dan kita bisa ketawa bareng, berdampingan.</p>
+                    <p class="text-right mt-6 font-semibold">Yang selalu merindukanmu,<br>Pria Beruntungmu</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full px-6 mb-24 reveal">
+            <h3 class="text-center text-gold-100 text-sm tracking-widest uppercase mb-12">Jejak Kita Sejauh Ini</h3>
+            <div class="relative border-l border-gold-200/30 ml-3 md:ml-1/2 space-y-10">
+                <div class="relative pl-8">
+                    <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-gold-200 shadow-[0_0_10px_#facc15]"></div>
+                    <div class="bg-dark-100/50 backdrop-blur-sm border border-slate-700 rounded-xl p-5 hover:border-accent-green2 transition-colors">
+                        <span class="text-xs text-accent-green2 font-medium">Awal Mula</span>
+                        <h4 class="text-lg font-medium text-white mt-1">Sapaan Pertama di Layar</h4>
+                        <p class="text-sm text-slate-400 mt-2">Masih ingat nggak waktu pertama kali kita bisaa salingg mengenall karenaa apaa, yapp karenaa pertemuann yangg tidakk disengajaa xixixi yaituu awalnyaa lewatt komenn ehh keterusann.</p>
+                    </div>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-gold-200 shadow-[0_0_10px_#facc15]"></div>
+                    <div class="bg-dark-100/50 backdrop-blur-sm border border-slate-700 rounded-xl p-5 hover:border-pink-soft transition-colors">
+                        <span class="text-xs text-pink-soft font-medium">Jarak & Waktu</span>
+                        <h4 class="text-lg font-medium text-white mt-1">chett sampaii lupaa waktuu</h4>
+                        <p class="text-sm text-slate-400 mt-2">bisaaa chett dann kadangg telponn samaa kamuu akuuu sudaa senanggg apalagii kalaww kitaaa ketemuu pastiii hidupp akuu tembahh warnaa warnii lagii xixixi.</p>
+                    </div>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-gold-200 shadow-[0_0_10px_#facc15]"></div>
+                    <div class="bg-dark-100/50 backdrop-blur-sm border border-slate-700 rounded-xl p-5 hover:border-accent-green2 transition-colors">
+                        <span class="text-xs text-accent-green2 font-medium">Harapan</span>
+                        <h4 class="text-lg font-medium text-white mt-1">Janji Untuk Bertemu</h4>
+                        <p class="text-sm text-slate-400 mt-2">harapannn akuu semogaaa kitaa tetepp kayaa beginii sampaii akhirnyaaa kitaa bisaa samaaa samaaa dann menghabiskannn waktuu tuaaa bersamaaa sepertii di khayalann kitaa waktuu ituuu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="unlock-section" class="w-full px-6 mb-24 reveal text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-dark-100 border border-gold-200 mb-6 text-gold-200">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3 class="text-xl font-medium mb-2">Ada hadiah kecil buat kamu</h3>
+            <p class="text-slate-400 text-sm mb-8">Jawab dulu pertanyaan ini ya!</p>
+            <button id="btn-unlock" class="px-8 py-3 rounded-full bg-gradient-to-r from-accent-green1 to-accent-green2 text-dark-200 font-semibold glow-btn">
+                Buka Hadiah 🎁
+            </button>
+        </section>
+
+        <div id="secret-content" class="w-full flex-col items-center hidden">
+            
+            <section class="w-full px-6 mb-16 reveal text-center">
+                <h3 class="text-center text-gold-100 text-sm tracking-widest uppercase mb-8">Dengerin ini ya</h3>
+                <div class="bg-dark-100 p-6 rounded-2xl border border-slate-700 shadow-lg max-w-sm mx-auto">
+                    <audio id="gift-music" controls class="w-full outline-none rounded-lg">
+                        <source src="lagu.mp3" type="audio/mpeg">
+                    </audio>
+                    <p class="text-xs text-slate-400 mt-4">Anggap aja aku lagi nyanyiin ini di depan kamu.</p>
+                </div>
+            </section>
+
+            <section class="w-full px-6 mb-24 reveal text-center">
+                <h3 class="text-center text-pink-soft text-sm tracking-widest uppercase mb-4">Pilih THR Kamu Tahun Ini 💅</h3>
+                <p class="text-sm text-slate-400 mb-8">Pilih satu aja ya! Nanti langsung kekirim ke WA aku.</p>
+                
+                <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+                    
+                    <div class="gift-card relative bg-dark-100 rounded-xl border-2 border-slate-700 hover:border-pink-soft cursor-pointer transition-all duration-300 overflow-hidden group" data-gift="Boneka Gemes 🧸">
+                        <div class="h-32 w-full bg-slate-800 overflow-hidden">
+                            <img src="boneka.jpg" alt="Boneka" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-3 text-center bg-dark-100 group-hover:bg-slate-800 transition-colors">
+                            <span class="font-medium text-white text-sm">Boneka 🧸</span>
+                        </div>
+                        <div class="check-icon hidden absolute top-2 right-2 bg-pink-500 text-white rounded-full p-1 shadow-lg">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="gift-card relative bg-dark-100 rounded-xl border-2 border-slate-700 hover:border-accent-green2 cursor-pointer transition-all duration-300 overflow-hidden group" data-gift="Uang Mentahan 💸">
+                        <div class="h-32 w-full bg-slate-800 overflow-hidden">
+                            <img src="uang.jpg" alt="Uang" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-3 text-center bg-dark-100 group-hover:bg-slate-800 transition-colors">
+                            <span class="font-medium text-white text-sm">Uang Jajan 💸</span>
+                        </div>
+                        <div class="check-icon hidden absolute top-2 right-2 bg-accent-green2 text-dark-200 rounded-full p-1 shadow-lg">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="gift-card relative bg-dark-100 rounded-xl border-2 border-slate-700 hover:border-gold-200 cursor-pointer transition-all duration-300 overflow-hidden group" data-gift="Gelang Cantik 📿">
+                        <div class="h-32 w-full bg-slate-800 overflow-hidden">
+                            <img src="gelang.jpg" alt="Gelang" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-3 text-center bg-dark-100 group-hover:bg-slate-800 transition-colors">
+                            <span class="font-medium text-white text-sm">Gelang 📿</span>
+                        </div>
+                        <div class="check-icon hidden absolute top-2 right-2 bg-gold-200 text-dark-200 rounded-full p-1 shadow-lg">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                    <div class="gift-card relative bg-dark-100 rounded-xl border-2 border-slate-700 hover:border-pink-500 cursor-pointer transition-all duration-300 overflow-hidden group" data-gift="Kamu (Pacarku Sendiri) 🥺❤️">
+                        <div class="h-32 w-full bg-slate-800 overflow-hidden relative">
+                            <img src="me.jpg" alt="Aku" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80">
+                            <div class="absolute inset-0 bg-pink-500/20 mix-blend-overlay"></div>
+                        </div>
+                        <div class="p-3 text-center bg-dark-100 group-hover:bg-slate-800 transition-colors">
+                            <span class="font-bold text-pink-soft text-sm">Aku 🫂</span>
+                        </div>
+                        <div class="check-icon hidden absolute top-2 right-2 bg-pink-500 text-white rounded-full p-1 shadow-lg">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="h-24 mt-8 flex flex-col justify-center items-center">
+                    <p id="wa-hint" class="text-xs text-slate-400 mb-3 hidden">Pilihan yang bagus! Klik tombol di bawah buat ngirim ke aku 👇</p>
+                    <a id="wa-btn" href="#" target="_blank" class="hidden items-center justify-center p-4 bg-[#25D366] rounded-full text-white shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform duration-300">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.01 2.014c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.42 1.3 4.9L2 22l5.35-1.4c1.45.8 3.08 1.22 4.76 1.22 5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zm5.66 14.18c-.23.65-1.35 1.23-1.89 1.32-.5.08-1.15.15-3.32-.74-2.61-1.07-4.28-3.72-4.41-3.89-.13-.17-1.05-1.4-1.05-2.67 0-1.27.66-1.9 1-2.21.31-.28.68-.35.9-.35.23 0 .46.01.66.02.21.01.49-.08.76.57.28.69.95 2.32 1.03 2.5.08.17.14.38.03.61-.1.23-.16.38-.32.57-.16.19-.34.42-.48.57-.16.16-.33.34-.14.67.19.33.85 1.41 1.83 2.28 1.26 1.13 2.32 1.48 2.65 1.63.33.16.53.14.73-.09.2-.23.86-1 .1 1.28.23.28.46.23.83.37.36.14 2.3.99 2.7 1.19.39.2.66.32.75.49.1.17.1.99-.13 1.64z"/>
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+            <section class="w-full px-6 mb-12 reveal text-center flex flex-col items-center">
+                <h1 class="font-arabic text-4xl text-gold-200 mb-4">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</h1>
+                <p class="text-lg text-white mb-2">Taqabbalallahu minna wa minkum</p>
+                <p class="text-slate-400 text-sm mb-12">Semoga Allah menerima amal ibadah kita berdua.<br>Mohon maaf lahir dan batin.</p>
+                
+                <button id="btn-peluk" class="z-20 px-10 py-4 rounded-full bg-white text-pink-500 font-bold shadow-[0_0_20px_rgba(244,114,182,0.4)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(244,114,182,0.6)] flex items-center gap-2">
+                    <span>Peluk Virtual</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-pink-500"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+                </button>
+
+                <div class="relative w-full h-40 mt-8 flex justify-center items-end overflow-hidden">
+                    <img id="char-left" src="boy.png" class="absolute w-28 h-28 object-contain transition-all duration-[1500ms] ease-out" style="transform: translateX(-150px); opacity: 0;">
+                    <img id="char-right" src="girl.png" class="absolute w-28 h-28 object-contain transition-all duration-[1500ms] ease-out" style="transform: translateX(150px); opacity: 0;">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // BACKGROUND STARS
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const stars = [];
+        for (let i = 0; i < 150; i++) { stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: Math.random() * 1.5, opacity: Math.random(), speed: Math.random() * 0.05 }); }
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let star of stars) {
+                ctx.beginPath(); ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`; ctx.fill();
+                star.opacity += star.speed; if (star.opacity > 1 || star.opacity < 0) { star.speed = -star.speed; }
+            }
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        // TYPING EFFECT
+        const textToType = "Di bawah langit malam yang sama, walau di kota yang berbeda...";
+        const typeContainer = document.getElementById('typed-text');
+        const btnKangen = document.getElementById('btn-kangen');
+        let index = 0;
+        function typeText() {
+            if (index < textToType.length) { typeContainer.innerHTML += textToType.charAt(index); index++; setTimeout(typeText, 70); } 
+            else { setTimeout(() => { btnKangen.classList.remove('opacity-0'); btnKangen.classList.add('opacity-100'); }, 500); }
+        }
+        setTimeout(typeText, 1000);
+
+        // AUDIO SYNC LOGIC
+        const bgMusic = document.getElementById('bg-music');
+        const giftMusic = document.getElementById('gift-music');
+        btnKangen.addEventListener('click', () => {
+            bgMusic.play();
+            document.getElementById('main-content').classList.remove('hidden'); document.getElementById('main-content').classList.add('flex');
+            window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+        });
+        giftMusic.addEventListener('play', () => { bgMusic.pause(); });
+        giftMusic.addEventListener('pause', () => { bgMusic.play(); });
+        giftMusic.addEventListener('ended', () => { bgMusic.play(); });
+
+        // OBSERVER
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } }); }, { threshold: 0.1 });
+        function observeReveals() { document.querySelectorAll('.reveal').forEach((el) => { observer.observe(el); }); }
+        observeReveals();
+
+        // UNLOCK
+        const btnUnlock = document.getElementById('btn-unlock');
+        const secretContent = document.getElementById('secret-content');
+        const unlockSection = document.getElementById('unlock-section');
+        btnUnlock.addEventListener('click', () => {
+            const question = "Siapa nama cowok yang paling sayang sama kamu?";
+            const correctAnswer = "farel"; // JAWABAN
+            let answer = prompt(question);
+            if (answer && answer.toLowerCase().trim() === correctAnswer) {
+                alert("Jawaban bener! Pinternya pacar aku 😘");
+                unlockSection.style.display = 'none'; secretContent.classList.remove('hidden'); secretContent.classList.add('flex');
+                setTimeout(observeReveals, 100); secretContent.scrollIntoView({ behavior: 'smooth' });
+            } else if (answer !== null) { alert("Hayo salah! Coba ingat-ingat lagi 😜"); }
+        });
+
+        // ==========================================
+        // LOGIKA KARTU KADO GAMBAR & TOMBOL WA (NEW)
+        // ==========================================
+        const giftCards = document.querySelectorAll('.gift-card');
+        const waBtn = document.getElementById('wa-btn');
+        const waHint = document.getElementById('wa-hint');
+        
+        // MASUKIN NOMOR WA LU DISINI (Ganti 628xxx jadi nomormu)
+        const noWA = "6285771466257"; 
+
+        giftCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // 1. Reset semua kartu (hapus style aktif & sembunyiin ceklis)
+                giftCards.forEach(c => {
+                    c.classList.remove('scale-105', 'border-accent-green2', 'border-pink-500', 'border-gold-200', 'border-pink-soft', 'shadow-[0_0_20px_rgba(255,255,255,0.2)]');
+                    c.classList.add('border-slate-700');
+                    c.querySelector('.check-icon').classList.add('hidden');
+                });
+                
+                // 2. Aktifkan kartu yang diklik (kasih border sesuai warna & scale & munculin ceklis)
+                card.classList.remove('border-slate-700');
+                card.classList.add('scale-105', 'shadow-[0_0_20px_rgba(255,255,255,0.2)]');
+                
+                // Bikin warna bordernya dinamis sesuai kado yang dipilih biar kece
+                if(card.getAttribute('data-gift').includes('Boneka')) card.classList.add('border-pink-soft');
+                else if(card.getAttribute('data-gift').includes('Uang')) card.classList.add('border-accent-green2');
+                else if(card.getAttribute('data-gift').includes('Gelang')) card.classList.add('border-gold-200');
+                else card.classList.add('border-pink-500'); // Kalo milih Lu
+                
+                card.querySelector('.check-icon').classList.remove('hidden'); // Munculin ceklis
+
+                // 3. Munculin teks hint dan tombol WA
+                waHint.classList.remove('hidden');
+                waBtn.classList.remove('hidden');
+                waBtn.classList.add('flex', 'animate-bounce');
+                setTimeout(() => waBtn.classList.remove('animate-bounce'), 1000);
+
+                // 4. Set Link WA
+                const kadoPilihan = card.getAttribute('data-gift');
+                const pesan = `Halo sayang! Makasih yaa websitenya ❤️ Aku mau request kado: ${kadoPilihan} donggg hehehe 🎁`;
+                waBtn.href = `https://wa.me/${noWA}?text=${encodeURIComponent(pesan)}`;
+            });
+        });
+
+        // CONFETTI & PELUK
+        const btnPeluk = document.getElementById('btn-peluk');
+        const charLeft = document.getElementById('char-left');
+        const charRight = document.getElementById('char-right');
+        function createHeart() {
+            const heart = document.createElement('div'); heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '🤍', '💖', '✨'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw'; heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(heart); setTimeout(() => { heart.remove(); }, 4000);
+        }
+        btnPeluk.addEventListener('click', () => {
+            var duration = 3 * 1000; var animationEnd = Date.now() + duration; var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now(); if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+            for(let i=0; i<20; i++) { setTimeout(createHeart, i * 100); }
+            charLeft.style.opacity = '1'; charRight.style.opacity = '1';
+            charLeft.style.transform = 'translateX(-10px)'; charRight.style.transform = 'translateX(10px)';
+            btnPeluk.innerHTML = '<span>Udah Dipeluk! ❤️</span>'; btnPeluk.classList.remove('hover:scale-105');
+        });
+    </script>
+</body>
+</html>
